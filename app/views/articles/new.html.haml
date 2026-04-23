@@ -1,0 +1,20 @@
+.editor-page
+  .container.page
+    .row
+      .col-md-10.offset-md-1.col-xs-12
+        = form_with model: @article do |f|
+          %fieldset
+            %fieldset.form-group
+              -# title を入力する欄
+              = f.text_field :title, class: "form-control form-control-lg", placeholder: "Article Title"
+            %fieldset.form-group
+              -# description を入力する欄
+              = f.text_field :description, class: "form-control", placeholder: "What's this article about?"
+            %fieldset.form-group
+              -# body を入力する欄
+              = f.text_area :body, class: "form-control", rows: "8", placeholder: "Write your article (in markdown)"
+            %fieldset.form-group
+              %input.form-control{placeholder: "Enter tags", type: "text"}
+              .tag-list
+            -# 保存ボタン（Publish Article）
+            = f.submit "Publish Article", class: "btn btn-lg pull-xs-right btn-primary"

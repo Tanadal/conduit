@@ -1,0 +1,30 @@
+.article-page
+  .banner
+    .container
+      -# 🛠️ 1. タイトルを本物のデータに
+      %h1= @article.title
+      .article-meta
+        %a{:href => ""}
+          %img{:src => "http://i.imgur.com/Qr71crq.jpg"}/
+        .info
+          %a.author{:href => ""} Eric Simons
+          %span.date January 20th
+        
+        -# 🛠️ 2. Editボタンを link_to に書き換え
+        = link_to edit_article_path(@article), class: "btn btn-sm btn-outline-secondary" do
+          %i.ion-edit
+          Edit Article
+
+        -# %button ではなく link_to を使います
+        = link_to article_path(@article), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-sm btn-outline-danger" do
+          %i.ion-trash-a
+          Delete Article
+          
+  .container.page
+    .row.article-content
+      .col-md-12
+        -# 🛠️ 3. 本文を本物のデータに
+        %p= @article.body
+        
+        %ul.tag-list
+          %li.tag-default.tag-pill.tag-outline realworld

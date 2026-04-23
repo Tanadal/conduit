@@ -1,0 +1,47 @@
+.home-page
+  .banner
+    .container
+      %h1.logo-font conduit
+      %p A place to share your knowledge.
+  .container.page
+    .row
+      .col-md-9
+        .feed-toggle
+          %ul.nav.nav-pills.outline-active
+            %li.nav-item
+              %a.nav-link.disabled{:href => ""} Your Feed
+            %li.nav-item
+              %a.nav-link.active{:href => ""} Global Feed
+
+        -# 🛠️ 1. 記事の数だけプレビューを繰り返す
+        - @articles.each do |article|
+          .article-preview
+            .article-meta
+              .info
+                %a.author{:href => ""} Eric Simons
+                %span.date January 20th
+              %button.btn.btn-outline-primary.btn-sm.pull-xs-right
+                %i.ion-heart
+                29
+            %a.preview-link{href: article_path(article)}
+              -# 🛠️ 2. 保存されたタイトルと説明文を表示する（= を使う）
+              %h1= article.title
+              %p= article.description
+              %span Read more...
+
+        -# 🛠️ 3. Createボタンは繰り返しの外（インデントを下げる）に配置
+        .mt-4
+          = link_to "Create", new_article_path, class: "btn btn-primary"
+
+      .col-md-3
+        .sidebar
+          %p Popular Tags
+          .tag-list
+            %a.tag-pill.tag-default{:href => ""} programming
+            %a.tag-pill.tag-default{:href => ""} javascript
+            %a.tag-pill.tag-default{:href => ""} emberjs
+            %a.tag-pill.tag-default{:href => ""} angularjs
+            %a.tag-pill.tag-default{:href => ""} react
+            %a.tag-pill.tag-default{:href => ""} mean
+            %a.tag-pill.tag-default{:href => ""} node
+            %a.tag-pill.tag-default{:href => ""} rails

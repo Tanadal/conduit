@@ -1,0 +1,21 @@
+.editor-page
+  .container.page
+    .row
+      .col-md-10.offset-md-1.col-xs-12
+        -# 🛠️ 1. %form の代わりに form_with を使う
+        = form_with model: @article do |f|
+          %fieldset
+            %fieldset.form-group
+              -# 🛠️ 2. %input の代わりに f.text_field を使う（自動で中身が入ります）
+              = f.text_field :title, class: "form-control form-control-lg", placeholder: "Article Title"
+            %fieldset.form-group
+              = f.text_field :description, class: "form-control", placeholder: "What's this article about?"
+            %fieldset.form-group
+              -# 🛠️ 3. %textarea の代わりに f.text_area を使う
+              = f.text_area :body, class: "form-control", rows: "8", placeholder: "Write your article (in markdown)"
+            %fieldset.form-group
+              %input.form-control{:placeholder => "Enter tags", :type => "text"}/
+              .tag-list
+            
+            -# 🛠️ 4. %button の代わりに f.submit を使う
+            = f.submit "Update Article", class: "btn btn-lg pull-xs-right btn-primary"

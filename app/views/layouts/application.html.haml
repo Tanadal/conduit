@@ -1,0 +1,34 @@
+!!!
+%html
+  %head
+    %meta{:content => "text/html; charset=UTF-8", "http-equiv" => "Content-Type"}/
+    %title Conduit
+    %meta{:content => "width=device-width,initial-scale=1", :name => "viewport"}/
+    = csrf_meta_tags
+    = csp_meta_tag
+    = stylesheet_link_tag "application", "data-turbo-track": "reload"
+    = javascript_importmap_tags
+  %body
+    %nav.navbar.navbar-light.navbar-expand
+      .container
+        %a.navbar-brand{:href => "/"} conduit
+        %ul.nav.navbar-nav.pull-xs-right
+          %li.nav-item
+            %a.nav-link.active{:href => "/"} Home
+          %li.nav-item
+            %a.nav-link{:href => "/editor"} New Article
+          %li.nav-item
+            %a.nav-link{:href => ""} Settings
+          %li.nav-item
+            %a.nav-link{:href => ""} Sign in
+          %li.nav-item
+            %a.nav-link{:href => ""} Sign up
+    = yield
+    %footer
+      .container
+        %a.logo-font{:href => "/"} conduit
+        %span.attribution
+          An interactive learning project from
+          = succeed "." do
+            %a{:href => "https://thinkster.io"} Thinkster
+x
