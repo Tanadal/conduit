@@ -23,7 +23,7 @@
 
 ### CSSについて
 * RealWorldの提供スタイルをベースに、`app/assets/stylesheets/conduit.scss` で管理。
-* 外部CDNからの読み込みエラーを回避するため、ローカルファイルとして読み込み。
+* RealWorld指定の外部CDNからの読み込みエラーを回避するため、ローカルファイルにConduitテンプレが置いてあるgithubからscssファイルを読み込み、作成してます。(app/assets/stylesheets/counduit.scss等)
 
 ### 実装済み要件（ステップ2まで）
 * `routes.rb` に記事関連のルーティングを設定
