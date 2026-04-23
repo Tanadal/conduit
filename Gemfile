@@ -66,6 +66,6 @@ group :test do
 end
 
 gem "dartsass-rails"
-gem "bootstrap", "~> 4.6"
+gem "bootstrap", "~> 5.3"
 gem "haml-rails"
 gem "html2haml"
